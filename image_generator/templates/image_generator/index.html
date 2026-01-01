@@ -1,0 +1,311 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}تولید تصویر - Armin AI{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-12 text-center mb-5">
+            <div class="hero-icon mb-4">
+                <i class="bi bi-image display-1 text-primary"></i>
+            </div>
+            <h1 class="display-4 fw-bold text-primary mb-3">تولید تصویر هوش مصنوعی</h1>
+            <p class="lead text-muted mb-4">
+                ایجاد تصاویر آموزشی و هنری با سبک Nano Banana و فناوری پیشرفته
+            </p>
+            <div class="badge bg-warning text-dark fs-6 p-3 mb-4">
+                Nano Banana Style • کیفیت فوق‌العاده • آموزشی و هنری
+            </div>
+        </div>
+    </div>
+
+    <!-- فرم تولید تصویر -->
+    <div class="row mb-5">
+        <div class="col-lg-8 mx-auto">
+            <div class="card shadow-lg border-0">
+                <div class="card-body p-5">
+                    <h3 class="card-title mb-4 text-center">
+                        <i class="bi bi-magic"></i> تولید تصویر جدید
+                    </h3>
+
+                    <form id="imageGeneratorForm" method="post" action="{% url 'image_generator:generate' %}">
+                        {% csrf_token %}
+
+                        <!-- پرامپت تصویر -->
+                        <div class="mb-4">
+                            <label for="imagePrompt" class="form-label fw-bold">
+                                <i class="bi bi-chat-text"></i> توصیف تصویر
+                            </label>
+                            <textarea
+                                class="form-control form-control-lg"
+                                id="imagePrompt"
+                                name="prompt"
+                                rows="4"
+                                placeholder="تصویر یک دانش‌آموز ایرانی در حال یادگیری ریاضیات در کتابخانه..."
+                                required></textarea>
+                            <div class="form-text">
+                                توصیف دقیق‌تری بنویسید تا تصویر بهتری تولید شود
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <!-- سبک تصویر -->
+                            <div class="col-md-6 mb-4">
+                                <label for="imageStyle" class="form-label fw-bold">
+                                    <i class="bi bi-palette"></i> سبک تصویر
+                                </label>
+                                <select class="form-select form-select-lg" id="imageStyle" name="style">
+                                    <option value="educational">آموزشی</option>
+                                    <option value="nano_banana" selected>Nano Banana</option>
+                                    <option value="realistic">واقعی</option>
+                                    <option value="cinematic">سینمایی</option>
+                                    <option value="cartoon">کارتون</option>
+                                    <option value="minimal">مینیمال</option>
+                                    <option value="scientific">علمی</option>
+                                    <option value="historical">تاریخی</option>
+                                    <option value="cultural">فرهنگی</option>
+                                </select>
+                            </div>
+
+                            <!-- کیفیت تصویر -->
+                            <div class="col-md-6 mb-4">
+                                <label for="imageQuality" class="form-label fw-bold">
+                                    <i class="bi bi-star"></i> کیفیت تصویر
+                                </label>
+                                <select class="form-select form-select-lg" id="imageQuality" name="quality">
+                                    <option value="standard">استاندارد</option>
+                                    <option value="high">بالا</option>
+                                    <option value="ultra" selected>超 بالا</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- گزینه‌های اضافی -->
+                        <div class="mb-4">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="educationalCheck" name="educational" checked>
+                                <label class="form-check-label fw-bold" for="educationalCheck">
+                                    <i class="bi bi-book"></i> محتوای آموزشی
+                                </label>
+                            </div>
+                            <div class="form-text">
+                                تصاویر با تمرکز آموزشی و مناسب برای یادگیری تولید شوند
+                            </div>
+                        </div>
+
+                        <!-- دکمه تولید -->
+                        <div class="text-center">
+                            <button type="submit" class="btn btn-primary btn-lg px-5" id="generateBtn">
+                                <i class="bi bi-magic"></i> تولید تصویر
+                                <span class="spinner-border spinner-border-sm ms-2 d-none" role="status"></span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- الگوهای محبوب -->
+    {% if popular_templates %}
+    <div class="row mb-5">
+        <div class="col-12">
+            <h3 class="text-center mb-4">
+                <i class="bi bi-star"></i> الگوهای محبوب
+            </h3>
+
+            <div class="row g-3">
+                {% for template in popular_templates %}
+                <div class="col-md-6 col-lg-4">
+                    <div class="template-card card h-100 border-0 shadow-sm hover-lift">
+                        <div class="card-body p-3">
+                            <h6 class="card-title mb-2">{{ template.name }}</h6>
+                            <p class="card-text small text-muted mb-3">{{ template.description|truncatechars:80 }}</p>
+                            <button class="btn btn-outline-primary btn-sm w-100 use-template-btn"
+                                    data-template="{{ template.template }}">
+                                <i class="bi bi-plus-circle"></i> استفاده
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- تصاویر اخیر -->
+    {% if recent_images %}
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h3>
+                    <i class="bi bi-clock-history"></i> تصاویر اخیر
+                </h3>
+                <a href="{% url 'image_generator:history' %}" class="btn btn-outline-primary">
+                    مشاهده همه <i class="bi bi-arrow-left"></i>
+                </a>
+            </div>
+
+            <div class="row g-3">
+                {% for image in recent_images %}
+                <div class="col-md-6 col-lg-3">
+                    <div class="image-card card border-0 shadow-sm">
+                        <div class="image-container">
+                            {% if image.image_url %}
+                            <img src="{{ image.image_url }}"
+                                 class="card-img-top"
+                                 alt="{{ image.prompt|truncatechars:50 }}"
+                                 style="{{ image.get_image_display_size }}">
+                            {% else %}
+                            <div class="placeholder-image d-flex align-items-center justify-content-center bg-light"
+                                 style="height: 200px;">
+                                <i class="bi bi-image text-muted display-4"></i>
+                            </div>
+                            {% endif %}
+                        </div>
+                        <div class="card-body p-2">
+                            <p class="card-text small mb-1">{{ image.prompt|truncatechars:60 }}</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small class="text-muted">{{ image.generated_at|date:"M d" }}</small>
+                                <span class="badge bg-{{ image.style|lower }} text-dark">{{ image.get_style_display }}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<!-- Modal نمایش تصویر تولید شده -->
+<div class="modal fade" id="imageResultModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="bi bi-check-circle text-success"></i> تصویر تولید شد
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-center">
+                <div id="generatedImageContainer">
+                    <!-- تصویر تولید شده اینجا نمایش داده می‌شود -->
+                </div>
+                <div class="mt-3">
+                    <button class="btn btn-primary me-2" id="downloadImage">
+                        <i class="bi bi-download"></i> دانلود تصویر
+                    </button>
+                    <button class="btn btn-outline-secondary" id="shareImage">
+                        <i class="bi bi-share"></i> اشتراک‌گذاری
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal پیشرفت تولید -->
+<div class="modal fade" id="generatingModal" tabindex="-1" data-bs-backdrop="static">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-body text-center p-5">
+                <div class="generating-animation mb-4">
+                    <i class="bi bi-magic display-1 text-primary magic-spin"></i>
+                </div>
+                <h4 class="mb-3">در حال تولید تصویر...</h4>
+                <p class="text-muted">لطفاً صبر کنید، تصویر شما با کیفیت Nano Banana در حال تولید است</p>
+                <div class="progress mt-4">
+                    <div class="progress-bar progress-bar-striped progress-bar-animated"
+                         style="width: 100%"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{% static 'js/image_generator.js' %}"></script>
+{% endblock %}
+
+{% block extra_head %}
+<style>
+.hover-lift {
+    transition: all 0.3s ease;
+}
+
+.hover-lift:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+}
+
+.template-card {
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.template-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1) !important;
+}
+
+.image-card {
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.image-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15) !important;
+}
+
+.image-container {
+    position: relative;
+    overflow: hidden;
+    height: 200px;
+}
+
+.image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.image-card:hover .image-container img {
+    transform: scale(1.05);
+}
+
+.placeholder-image {
+    border: 2px dashed #dee2e6;
+}
+
+.magic-spin {
+    animation: magicSpin 2s linear infinite;
+}
+
+@keyframes magicSpin {
+    0% { transform: rotate(0deg) scale(1); }
+    50% { transform: rotate(180deg) scale(1.1); }
+    100% { transform: rotate(360deg) scale(1); }
+}
+
+.generating-animation {
+    animation: pulse 2s infinite;
+}
+
+.use-template-btn {
+    transition: all 0.3s ease;
+}
+
+.use-template-btn:hover {
+    background-color: var(--bs-primary);
+    border-color: var(--bs-primary);
+    color: white;
+}
+</style>
+{% endblock %}

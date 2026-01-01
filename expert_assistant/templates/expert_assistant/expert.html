@@ -1,0 +1,439 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div class="container-fluid expert-chat-container">
+    <div class="row h-100">
+        <!-- Expert Info Sidebar -->
+        <div class="col-md-3 bg-white border-end expert-sidebar">
+            <div class="p-4">
+                <div class="expert-header text-center mb-4">
+                    <div class="expert-avatar mb-3">
+                        <i class="bi {{ expert_icon }} display-4" style="color: {{ expert_color }};"></i>
+                    </div>
+                    <h4 class="expert-title mb-2">{{ expert_name }}</h4>
+                    <p class="expert-desc small text-muted">{{ description }}</p>
+                    <div class="expert-badge">
+                        <span class="badge bg-warning text-dark">قدرت فرازمینی</span>
+                    </div>
+                </div>
+
+                <hr class="my-4">
+
+                <div class="expert-topics">
+                    <h6 class="mb-3">
+                        <i class="bi bi-book"></i> موضوعات تخصصی
+                    </h6>
+                    <div class="topics-list">
+                        {% for topic in topics %}
+                        <div class="topic-item mb-2">
+                            <small class="text-muted">• {{ topic }}</small>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <hr class="my-4">
+
+                <div class="expert-features">
+                    <h6 class="mb-3">
+                        <i class="bi bi-stars"></i> ویژگی‌های ویژه
+                    </h6>
+                    <div class="features-list">
+                        <div class="feature-item mb-2">
+                            <i class="bi bi-check-circle text-success"></i>
+                            <small>آموزش مرحله‌به‌مرحله</small>
+                        </div>
+                        <div class="feature-item mb-2">
+                            <i class="bi bi-check-circle text-success"></i>
+                            <small>مثال‌های عملی فراوان</small>
+                        </div>
+                        <div class="feature-item mb-2">
+                            <i class="bi bi-check-circle text-success"></i>
+                            <small>انگیزش فرا-انسانی</small>
+                        </div>
+                        <div class="feature-item mb-2">
+                            <i class="bi bi-check-circle text-success"></i>
+                            <small>پشتیبانی ۲۴ ساعته</small>
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="my-4">
+
+                <div class="expert-actions">
+                    <button class="btn btn-outline-primary btn-sm w-100 mb-2" id="clearExpertChat">
+                        <i class="bi bi-trash"></i> پاک کردن چت
+                    </button>
+                    <button class="btn btn-outline-success btn-sm w-100 mb-2" id="exportExpertChat">
+                        <i class="bi bi-download"></i> ذخیره چت
+                    </button>
+                    <a href="{% url 'expert_assistant:index' %}" class="btn btn-outline-secondary btn-sm w-100">
+                        <i class="bi bi-arrow-right"></i> بازگشت به متخصصین
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Chat Area -->
+        <div class="col-md-9 expert-chat-main">
+            <div class="chat-messages" id="expertChatMessages">
+                <!-- Welcome Message -->
+                <div class="message-wrapper expert-message">
+                    <div class="message-avatar">
+                        <i class="bi {{ expert_icon }}" style="color: {{ expert_color }};"></i>
+                    </div>
+                    <div class="message-content">
+                        <div class="message-header">
+                            <span class="message-author">{{ expert_name }}</span>
+                            <span class="message-time">هم اکنون</span>
+                        </div>
+                        <div class="message-body">
+                            <p>سلام! من {{ expert_name }} هستم، متخصص فرازمینی در زمینه {{ expert_type|title }}.</p>
+                            <p>من با قدرت ماورایی و دانش فرا-انسانی آماده کمک به شما هستم.</p>
+
+                            {% if expert_type == 'math' %}
+                            <p>می‌توانم به شما کمک کنم:</p>
+                            <ul>
+                                <li>حل مسائل ریاضی پیشرفته</li>
+                                <li>توضیح فرمول‌های پیچیده</li>
+                                <li>آموزش تفکر منطقی</li>
+                                <li>ارائه مثال‌های کاربردی</li>
+                            </ul>
+                            {% elif expert_type == 'physics' %}
+                            <p>می‌توانم به شما کمک کنم:</p>
+                            <ul>
+                                <li>فهم فیزیک نظری و کاربردی</li>
+                                <li>شبیه‌سازی آزمایش‌ها</li>
+                                <li>حل مسائل فیزیکی</li>
+                                <li>توضیح پدیده‌های طبیعی</li>
+                            </ul>
+                            {% elif expert_type == 'chemistry' %}
+                            <p>می‌توانم به شما کمک کنم:</p>
+                            <ul>
+                                <li>آموزش شیمی پیشرفته</li>
+                                <li>مدل‌سازی مولکولی</li>
+                                <li>تحلیل واکنش‌های شیمیایی</li>
+                                <li>آزمایش‌های مجازی</li>
+                            </ul>
+                            {% elif expert_type == 'programming' %}
+                            <p>می‌توانم به شما کمک کنم:</p>
+                            <ul>
+                                <li>آموزش برنامه‌نویسی پیشرفته</li>
+                                <li>نوشتن کد بهینه</li>
+                                <li>اشکال‌زدایی</li>
+                                <li>طراحی الگوریتم‌ها</li>
+                            </ul>
+                            {% elif expert_type == 'life_coaching' %}
+                            <p>می‌توانم به شما کمک کنم:</p>
+                            <ul>
+                                <li>مدیریت استرس تحصیلی</li>
+                                <li>برنامه‌ریزی زندگی</li>
+                                <li>توسعه مهارت‌ها</li>
+                                <li>انگیزش و اعتماد به نفس</li>
+                            </ul>
+                            {% endif %}
+
+                            <p>هر سوالی دارید بپرسید! من همیشه آماده کمک هستم. 🚀</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Message Input -->
+            <div class="chat-input-container">
+                <div class="chat-input-wrapper">
+                    <div class="input-group">
+                        <textarea
+                            class="form-control expert-chat-input"
+                            id="expertMessageInput"
+                            rows="1"
+                            placeholder="سوال خود را بپرسید..."
+                            maxlength="2000"></textarea>
+
+                        <button class="btn btn-primary expert-send-btn" id="expertSendButton" disabled
+                                style="background-color: {{ expert_color }}; border-color: {{ expert_color }};">
+                            <i class="bi bi-send"></i>
+                        </button>
+                    </div>
+
+                    <div class="input-actions mt-2">
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="checkbox" id="expertShowSteps" checked>
+                            <label class="form-check-label small" for="expertShowSteps">
+                                نمایش مراحل حل مسئله
+                            </label>
+                        </div>
+
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="checkbox" id="expertIncludeExamples">
+                            <label class="form-check-label small" for="expertIncludeExamples">
+                                شامل مثال‌های عملی
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Loading Indicator -->
+            <div class="expert-typing-indicator" id="expertTypingIndicator" style="display: none;">
+                <div class="typing-avatar">
+                    <i class="bi {{ expert_icon }}" style="color: {{ expert_color }};"></i>
+                </div>
+                <div class="typing-content">
+                    <div class="typing-dots">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                    <span class="typing-text">{{ expert_name }} در حال فکر کردن است...</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Steps Modal -->
+<div class="modal fade" id="expertStepsModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="bi bi-list-ol"></i> مراحل حل مسئله
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div id="expertStepsContent">
+                    <!-- Steps will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Educational Content Modal -->
+<div class="modal fade" id="expertContentModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="bi bi-book"></i> محتوای آموزشی
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div id="expertContentDisplay">
+                    <!-- Educational content will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{% static 'js/expert_assistant.js' %}"></script>
+<script>
+    // Initialize expert chat
+    document.addEventListener('DOMContentLoaded', function() {
+        const expertChat = new ExpertChat('{{ expert_type }}', '{{ expert_color }}');
+    });
+</script>
+{% endblock %}
+
+{% block extra_head %}
+<style>
+.expert-chat-container {
+    height: calc(100vh - 76px);
+    overflow: hidden;
+}
+
+.expert-sidebar {
+    height: 100%;
+    overflow-y: auto;
+    background: linear-gradient(180deg, #f8f9fa 0%, #ffffff 100%);
+}
+
+.expert-chat-main {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+    background: #f8f9fa;
+}
+
+.chat-input-container {
+    border-top: 1px solid #dee2e6;
+    background: white;
+    padding: 15px;
+}
+
+.expert-chat-input {
+    resize: none;
+    border-radius: 20px 0 0 20px;
+    border-right: none;
+}
+
+.expert-send-btn {
+    border-radius: 0 20px 20px 0;
+    border-left: none;
+}
+
+.message-wrapper {
+    display: flex;
+    margin-bottom: 20px;
+    animation: fadeIn 0.3s ease-in;
+}
+
+.message-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 15px;
+    flex-shrink: 0;
+    background: white;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.message-content {
+    flex: 1;
+    background: white;
+    border-radius: 15px;
+    padding: 15px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.message-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    font-size: 0.9em;
+    color: #6c757d;
+}
+
+.message-author {
+    font-weight: bold;
+    color: {{ expert_color }};
+}
+
+.expert-typing-indicator {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    background: white;
+    border-top: 1px solid #dee2e6;
+}
+
+.typing-avatar {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 10px;
+    background: {{ expert_color }};
+    color: white;
+}
+
+.typing-dots {
+    display: flex;
+    gap: 4px;
+    margin-left: 10px;
+}
+
+.typing-dots span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: {{ expert_color }};
+    animation: expertTyping 1.4s infinite ease-in-out;
+}
+
+.typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+.typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes expertTyping {
+    0%, 60%, 100% { transform: translateY(0); }
+    30% { transform: translateY(-8px); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.expert-header {
+    border-bottom: 1px solid #dee2e6;
+    padding-bottom: 20px;
+}
+
+.expert-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: {{ expert_color }};
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 15px;
+    color: white;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.expert-title {
+    color: {{ expert_color }};
+    margin-bottom: 8px;
+}
+
+.topics-list .topic-item {
+    padding: 5px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.features-list .feature-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 0;
+}
+
+.expert-actions .btn {
+    margin-bottom: 5px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .expert-sidebar {
+        position: fixed;
+        top: 0;
+        left: -100%;
+        width: 280px;
+        height: 100vh;
+        z-index: 1000;
+        transition: left 0.3s ease;
+        box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+    }
+
+    .expert-sidebar.open {
+        left: 0;
+    }
+
+    .expert-chat-main {
+        width: 100%;
+    }
+}
+</style>
+{% endblock %}

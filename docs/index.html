@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Armin AI - هوش مصنوعی آموزشی پیشرفته</title>
+    <meta name="description" content="Armin AI - دستیار هوشمند آموزشی پیشرفته با قابلیت‌های فرا-انسانی در ریاضیات، برنامه‌نویسی، علوم و آموزش">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #10a37f;
+            --secondary-color: #f7f7f8;
+            --text-primary: #202123;
+            --text-secondary: #6b7280;
+            --border-color: #e5e7eb;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .hero-section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 60px 40px;
+            margin: 40px auto;
+            max-width: 1200px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .ai-avatar {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, var(--primary-color), #0e906f);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 48px;
+            margin: 0 auto 30px;
+            box-shadow: 0 10px 30px rgba(16, 163, 127, 0.3);
+        }
+
+        .brand-title {
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--text-primary);
+            text-align: center;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, var(--primary-color), #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .brand-subtitle {
+            font-size: 24px;
+            color: var(--text-secondary);
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .capabilities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .capability-card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .capability-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+            border-color: var(--primary-color);
+        }
+
+        .capability-icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, var(--primary-color), #0e906f);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 28px;
+            margin: 0 auto 20px;
+        }
+
+        .capability-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+        }
+
+        .capability-description {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .demo-section {
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            margin: 40px auto;
+            max-width: 800px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .demo-chat {
+            background: var(--secondary-color);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .chat-message {
+            display: flex;
+            margin-bottom: 16px;
+        }
+
+        .chat-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-left: 12px;
+            flex-shrink: 0;
+        }
+
+        .chat-avatar.ai {
+            background: linear-gradient(135deg, var(--primary-color), #0e906f);
+        }
+
+        .chat-avatar.user {
+            background: linear-gradient(135deg, #7c3aed, #a855f7);
+        }
+
+        .chat-content {
+            background: white;
+            border-radius: 12px;
+            padding: 12px 16px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .deploy-section {
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .deploy-button {
+            background: linear-gradient(135deg, var(--primary-color), #0e906f);
+            color: white;
+            border: none;
+            padding: 16px 32px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(16, 163, 127, 0.3);
+        }
+
+        .deploy-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 35px rgba(16, 163, 127, 0.4);
+        }
+
+        .stats-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .stat-number {
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 16px;
+        }
+
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 40px 20px;
+                margin: 20px;
+            }
+
+            .brand-title {
+                font-size: 36px;
+            }
+
+            .capabilities-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .demo-section {
+                margin: 20px;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="ai-avatar">
+                <i class="bi bi-robot"></i>
+            </div>
+
+            <h1 class="brand-title">Armin AI</h1>
+            <p class="brand-subtitle">هوش مصنوعی آموزشی پیشرفته با قابلیت‌های فرا-انسانی</p>
+
+            <div class="capabilities-grid">
+                <div class="capability-card">
+                    <div class="capability-icon">
+                        <i class="bi bi-calculator"></i>
+                    </div>
+                    <h3 class="capability-title">ریاضی پیشرفته</h3>
+                    <p class="capability-description">
+                        حل مسائل ریاضی پیچیده، آموزش جبر، هندسه، حسابان و ریاضیات پیشرفته با رویکرد گام‌به‌گام
+                    </p>
+                </div>
+
+                <div class="capability-card">
+                    <div class="capability-icon">
+                        <i class="bi bi-code-slash"></i>
+                    </div>
+                    <h3 class="capability-title">برنامه‌نویسی حرفه‌ای</h3>
+                    <p class="capability-description">
+                        آموزش Python, JavaScript, Web Development و برنامه‌نویسی پیشرفته با الگوریتم‌های مدرن
+                    </p>
+                </div>
+
+                <div class="capability-card">
+                    <div class="capability-icon">
+                        <i class="bi bi-flask"></i>
+                    </div>
+                    <h3 class="capability-title">علوم تجربی</h3>
+                    <p class="capability-description">
+                        فیزیک، شیمی، زیست‌شناسی با رویکرد عملی و آزمایشگاهی برای دانش‌آموزان و دانشجویان
+                    </p>
+                </div>
+
+                <div class="capability-card">
+                    <div class="capability-icon">
+                        <i class="bi bi-palette"></i>
+                    </div>
+                    <h3 class="capability-title">خلاقیت و نوآوری</h3>
+                    <p class="capability-description">
+                        تولید محتوا، ایده‌پردازی، طراحی و خلاقیت در زمینه‌های مختلف آموزشی و کاربردی
+                    </p>
+                </div>
+            </div>
+
+            <div class="deploy-section">
+                <button class="deploy-button" onclick="deployToRailway()">
+                    🚀 دیپلوی کامل Armin AI (رایگان)
+                </button>
+                <p style="margin-top: 16px; color: var(--text-secondary);">
+                    با یک کلیک، هوش مصنوعی پیشرفته شما آماده استفاده خواهد بود!
+                </p>
+            </div>
+        </section>
+
+        <!-- Demo Section -->
+        <section class="demo-section">
+            <h2 style="text-align: center; margin-bottom: 30px; color: var(--text-primary);">
+                💬 نمونه مکالمه با Armin AI
+            </h2>
+
+            <div class="demo-chat">
+                <div class="chat-message">
+                    <div class="chat-avatar user">
+                        <i class="bi bi-person-fill"></i>
+                    </div>
+                    <div class="chat-content">
+                        سلام Armin! می‌تونی کمکم کنی تا بفهمم هوش مصنوعی چطور کار می‌کنه؟
+                    </div>
+                </div>
+
+                <div class="chat-message">
+                    <div class="chat-avatar ai">
+                        <i class="bi bi-robot"></i>
+                    </div>
+                    <div class="chat-content">
+                        <strong>Armin AI:</strong> سلام! با کمال میل توضیح می‌دم. هوش مصنوعی شامل چندین شاخه اصلی است:
+
+🔹 <strong>یادگیری ماشین (Machine Learning):</strong> الگوریتم‌هایی که از داده‌ها یاد می‌گیرند و پیش‌بینی می‌کنند
+
+🔹 <strong>شبکه‌های عصبی (Neural Networks):</strong> الهام‌گرفته از مغز انسان، با نورون‌های مصنوعی
+
+🔹 <strong>پردازش زبان طبیعی (NLP):</strong> درک و تولید زبان انسانی
+
+🔹 <strong>بینایی ماشین (Computer Vision):</strong> تشخیص تصاویر و ویدیوها
+
+آیا دوست داری در مورد یکی از این موضوعات بیشتر صحبت کنیم؟
+                    </div>
+                </div>
+
+                <div class="chat-message">
+                    <div class="chat-avatar user">
+                        <i class="bi bi-person-fill"></i>
+                    </div>
+                    <div class="chat-content">
+                        بله، شبکه‌های عصبی رو توضیح بده
+                    </div>
+                </div>
+
+                <div class="chat-message">
+                    <div class="chat-avatar ai">
+                        <i class="bi bi-robot"></i>
+                    </div>
+                    <div class="chat-content">
+                        <strong>Armin AI:</strong> عالی! شبکه‌های عصبی یکی از激动کننده‌ترین بخش‌های هوش مصنوعی هستند:
+
+🧠 <strong>نورون‌های مصنوعی:</strong> واحدهای پایه که ورودی‌ها را دریافت و خروجی تولید می‌کنند
+
+📊 <strong>لایه‌ها:</strong>
+- لایه ورودی (Input Layer)
+- لایه‌های پنهان (Hidden Layers)
+- لایه خروجی (Output Layer)
+
+⚡ <strong>یادگیری:</strong> از طریق الگوریتم پس‌انتشار خطا (Backpropagation) یاد می‌گیرند
+
+🌟 <strong>کاربردها:</strong> تشخیص تصویر، ترجمه، پیش‌بینی، بازی‌های استراتژیک
+
+برای مثال، ChatGPT از یک شبکه عصبی بزرگ به نام Transformer استفاده می‌کند!
+
+می‌خوای مثال کدنویسی شبکه عصبی ساده ببینیم؟
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="stats-section">
+            <div class="stat-card">
+                <div class="stat-number">۱۰+</div>
+                <div class="stat-label">حالت متخصص</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">۵+</div>
+                <div class="stat-label">زبان برنامه‌نویسی</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">۱۰۰۰+</div>
+                <div class="stat-label">سوال آموزشی</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">۲۴/۷</div>
+                <div class="stat-label">دسترسی آنلاین</div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        function deployToRailway() {
+            // Open Railway deployment guide
+            window.open('https://railway.app?referralCode=ARMIN_AI', '_blank');
+
+            // Show deployment instructions
+            alert(`🎉 راهنمای دیپلوی Armin AI:
+
+۱. روی Railway کلیک کنید و حساب رایگان بسازید
+۲. "Deploy from GitHub repo" رو انتخاب کنید
+۳. این ریپازیتوری رو انتخاب کنید: ardgamoozesh1234138817
+۴. Railway به طور خودکار Python رو تشخیص می‌ده
+۵. متغیرهای محیطی رو اضافه کنید:
+   • GEMINI_API_KEY: کلید API جمینی شما
+   • SECRET_KEY: یک کلید امنیتی تصادفی
+
+✨ هوش مصنوعی شما آماده استفاده خواهد بود!`);
+        }
+
+        // Add some interactive effects
+        document.querySelectorAll('.capability-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-5px) scale(1.02)';
+            });
+
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        // Typing effect for demo messages
+        function typeWriter(element, text, speed = 50) {
+            let i = 0;
+            element.textContent = '';
+            function type() {
+                if (i < text.length) {
+                    element.textContent += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                }
+            }
+            type();
+        }
+
+        // Animate capability cards on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.capability-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'all 0.6s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}دستیار متخصص - Armin AI{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-12 text-center mb-5">
+            <div class="hero-icon mb-4">
+                <i class="bi bi-person-check-fill display-1 text-primary"></i>
+            </div>
+            <h1 class="display-4 fw-bold text-primary mb-3">دستیار متخصص</h1>
+            <p class="lead text-muted mb-4">
+                یادگیری با متخصصین فرازمینی در زمینه‌های مختلف تحصیلی و زندگی
+            </p>
+            <div class="badge bg-warning text-dark fs-6 p-3 mb-4">
+                قدرت ماورایی • دانش فرا-انسانی • آموزش پیشرفته
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        {% for expert in experts %}
+        <div class="col-lg-6 col-xl-4">
+            <div class="expert-card card h-100 border-0 shadow-lg hover-lift">
+                <div class="card-header text-center py-4"
+                     style="background: linear-gradient(135deg, {{ expert.color }}, {{ expert.color }}dd); color: white;">
+                    <div class="expert-icon mb-3">
+                        <i class="bi {{ expert.icon }} display-4"></i>
+                    </div>
+                    <h4 class="card-title mb-0">{{ expert.name }}</h4>
+                </div>
+
+                <div class="card-body text-center p-4">
+                    <p class="card-text mb-4">{{ expert.description }}</p>
+
+                    <div class="capabilities mb-4">
+                        <h6 class="text-muted mb-3">تخصص‌ها:</h6>
+                        <div class="d-flex flex-wrap gap-2 justify-content-center">
+                            {% for capability in expert.capabilities %}
+                            <span class="badge bg-light text-dark">{{ capability }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <a href="{% url 'expert_assistant:'|add:expert.id %}"
+                       class="btn btn-primary btn-lg w-100">
+                        <i class="bi bi-rocket-takeoff"></i> شروع یادگیری
+                    </a>
+                </div>
+
+                <div class="card-footer bg-light text-center py-3">
+                    <small class="text-muted">
+                        <i class="bi bi-star-fill text-warning"></i>
+                        قدرت فرازمینی • دانش پیشرفته • آموزش شخصی‌سازی شده
+                    </small>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- ویژگی‌های مشترک -->
+    <div class="row mt-5">
+        <div class="col-12">
+            <div class="card border-0 shadow-lg bg-gradient-primary text-white">
+                <div class="card-body p-5 text-center">
+                    <h3 class="card-title mb-4">ویژگی‌های همه متخصصین</h3>
+
+                    <div class="row g-4">
+                        <div class="col-md-3">
+                            <div class="feature-item">
+                                <i class="bi bi-lightning-charge display-4 mb-3"></i>
+                                <h5>قدرت ماورایی</h5>
+                                <p>دانش فراتر از محدودیت‌های انسانی</p>
+                            </div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <div class="feature-item">
+                                <i class="bi bi-list-check display-4 mb-3"></i>
+                                <h5>آموزش مرحله‌به‌مرحله</h5>
+                                <p>توضیحات کامل و گام‌به‌گام</p>
+                            </div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <div class="feature-item">
+                                <i class="bi bi-graph-up display-4 mb-3"></i>
+                                <h5>شخصی‌سازی پیشرفته</h5>
+                                <p>آموزش متناسب با سطح شما</p>
+                            </div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <div class="feature-item">
+                                <i class="bi bi-heart display-4 mb-3"></i>
+                                <h5>انگیزش فرا-انسانی</h5>
+                                <p>تشویق و حمایت مداوم</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_head %}
+<style>
+.hover-lift {
+    transition: all 0.3s ease;
+}
+
+.hover-lift:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1) !important;
+}
+
+.bg-gradient-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.expert-card {
+    overflow: hidden;
+    border-radius: 20px;
+}
+
+.expert-card .card-header {
+    border-bottom: none;
+    border-radius: 20px 20px 0 0 !important;
+}
+
+.capabilities .badge {
+    font-size: 0.75rem;
+    padding: 0.375rem 0.75rem;
+}
+
+.feature-item {
+    padding: 20px;
+    border-radius: 15px;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+
+.feature-item:hover {
+    background: rgba(255,255,255,0.2);
+    transform: translateY(-5px);
+}
+
+.expert-icon {
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+</style>
+{% endblock %}

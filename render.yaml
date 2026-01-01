@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: armin-ai
+    runtime: python3
+    buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput
+    startCommand: gunicorn armin_ai.wsgi:application
+    envVars:
+      - key: DJANGO_SETTINGS_MODULE
+        value: armin_ai.settings
+      - key: DEBUG
+        value: False
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ALLOWED_HOSTS
+        value: armin-ai.onrender.com
+    autoDeploy: true

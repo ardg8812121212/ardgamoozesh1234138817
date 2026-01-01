@@ -1,0 +1,183 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}تحلیل فایل - Armin AI{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <!-- هدر -->
+            <div class="text-center mb-5">
+                <div class="display-4 mb-3">
+                    <i class="bi bi-file-earmark-text text-primary"></i>
+                </div>
+                <h1 class="display-5 fw-bold text-primary mb-3">تحلیل فایل پیشرفته</h1>
+                <p class="lead text-muted mb-4">
+                    با قدرت هوش مصنوعی Armin AI، فایل‌های خود را تحلیل کنید و با آنها چت کنید
+                </p>
+            </div>
+
+            <!-- آپلود فایل -->
+            <div class="card shadow-lg border-0 mb-5">
+                <div class="card-body p-5">
+                    <h3 class="card-title mb-4">
+                        <i class="bi bi-cloud-upload"></i> آپلود فایل
+                    </h3>
+
+                    <div class="upload-area" id="uploadArea">
+                        <div class="upload-content text-center">
+                            <div class="upload-icon mb-3">
+                                <i class="bi bi-cloud-upload display-1 text-primary"></i>
+                            </div>
+                            <h5>فایل خود را اینجا بکشید یا کلیک کنید</h5>
+                            <p class="text-muted">پشتیبانی از فرمت‌های PDF، Word، Excel، PowerPoint، CSV، JSON</p>
+                            <button class="btn btn-primary btn-lg" id="selectFileBtn">
+                                <i class="bi bi-folder"></i> انتخاب فایل
+                            </button>
+                        </div>
+                    </div>
+
+                    <form id="uploadForm" enctype="multipart/form-data" style="display: none;">
+                        <input type="file" id="fileInput" name="file" accept=".pdf,.docx,.doc,.xlsx,.xls,.pptx,.ppt,.csv,.json,.txt,.png,.jpg,.jpeg,.gif">
+                    </form>
+                </div>
+            </div>
+
+            <!-- فرمت‌های پشتیبانی شده -->
+            <div class="card shadow-lg border-0 mb-5">
+                <div class="card-body p-4">
+                    <h4 class="card-title mb-4">
+                        <i class="bi bi-check-circle"></i> فرمت‌های پشتیبانی شده
+                    </h4>
+
+                    <div class="row g-3">
+                        {% for format in supported_formats %}
+                        <div class="col-md-4">
+                            <div class="format-item text-center p-3 border rounded">
+                                <div class="format-icon mb-2">
+                                    <i class="bi bi-file-earmark-{{ format.ext|lower }} display-6 text-primary"></i>
+                                </div>
+                                <div class="format-name fw-bold">{{ format.ext }}</div>
+                                <small class="text-muted">{{ format.desc }}</small>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- فایل‌های اخیر -->
+            {% if recent_files %}
+            <div class="card shadow-lg border-0">
+                <div class="card-body p-4">
+                    <h4 class="card-title mb-4">
+                        <i class="bi bi-clock-history"></i> فایل‌های اخیر
+                    </h4>
+
+                    <div class="recent-files">
+                        {% for file in recent_files %}
+                        <div class="file-item d-flex align-items-center p-3 border rounded mb-2">
+                            <div class="file-icon me-3">
+                                <i class="bi {{ file.get_icon_class }} text-primary fs-4"></i>
+                            </div>
+                            <div class="file-info flex-grow-1">
+                                <div class="file-name fw-bold">{{ file.filename }}</div>
+                                <small class="text-muted">
+                                    {{ file.get_file_size_display }} •
+                                    {{ file.uploaded_at|date:"Y/m/d H:i" }}
+                                </small>
+                            </div>
+                            <div class="file-actions">
+                                <a href="{% url 'file_analyzer:analyze' file.id %}"
+                                   class="btn btn-sm btn-outline-primary">
+                                    <i class="bi bi-search"></i> تحلیل
+                                </a>
+                                <a href="{% url 'file_analyzer:chat' file.id %}"
+                                   class="btn btn-sm btn-outline-success ms-2">
+                                    <i class="bi bi-chat"></i> چت
+                                </a>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<!-- Modal آپلود -->
+<div class="modal fade" id="uploadModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">آپلود فایل</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="upload-progress" id="uploadProgress" style="display: none;">
+                    <div class="progress mb-3">
+                        <div class="progress-bar" role="progressbar" style="width: 0%"></div>
+                    </div>
+                    <p class="text-center">در حال آپلود...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{% static 'js/file_analyzer.js' %}"></script>
+{% endblock %}
+
+{% block extra_head %}
+<style>
+.upload-area {
+    border: 3px dashed #dee2e6;
+    border-radius: 15px;
+    padding: 40px;
+    text-align: center;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    background: #f8f9fa;
+}
+
+.upload-area:hover,
+.upload-area.dragover {
+    border-color: #667eea;
+    background: rgba(102, 126, 234, 0.05);
+}
+
+.format-item {
+    transition: all 0.3s ease;
+}
+
+.format-item:hover {
+    background: #f8f9fa;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.file-item {
+    transition: all 0.3s ease;
+}
+
+.file-item:hover {
+    background: #f8f9fa;
+    transform: translateX(5px);
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.upload-processing {
+    animation: pulse 2s infinite;
+}
+</style>
+{% endblock %}
